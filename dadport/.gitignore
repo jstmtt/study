@@ -30,6 +30,3 @@ dist-ssr
 .env.test.local
 .env.production.local
 
-# Financial Data Payloads
-*.csv
-public/*.csv
