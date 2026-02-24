@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import {
   ComposedChart,
   Line,
@@ -207,7 +207,7 @@ export default function Dadport() {
   const [benchmarks, setBenchmarks] = useState({ sp500: [], nasdaq: [] });
   const [timeframe, setTimeframe] = useState("all");
 
-  const loadDadData = async () => {
+  const loadDadData = useCallback(async () => {
     setLoading(true);
     try {
       // Pointing the stitcher at the user's combined file
@@ -221,7 +221,7 @@ export default function Dadport() {
       console.error("Failed to stitch broker data:", error);
     }
     setLoading(false);
-  };
+  }, []);
   useEffect(() => {
     loadDadData();
   }, []); // Run once on mount
@@ -330,19 +330,7 @@ export default function Dadport() {
         }
       });
 
-      // 2. Initialize Day 0
-      const day0 = { label: "0" };
-      yearsArray.forEach((year) => {
-        const base = yearBaselines[year];
-        if (base !== undefined) {
-          if (metric === "value") day0[year] = base;
-          if (metric === "profit") day0[year] = 0;
-          if (metric === "percent") day0[year] = 0;
-        }
-      });
-      dayMap.set("0", day0);
-
-      // 3. Process entries by day-of-year
+      // 2. Process ALL entries onto specific days
       sortedEntries.forEach((e) => {
         const dObj = new Date(e.date + "T00:00:00");
         const dayOfYear = Math.floor((dObj - new Date(dObj.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
@@ -365,9 +353,85 @@ export default function Dadport() {
         entry[eYear] = val;
       });
 
-      return Array.from(dayMap.values()).sort(
-        (a, b) => parseInt(a.label) - parseInt(b.label)
-      );
+      // 3. Extrapolate / Interpolate Data for a dense matrix (0 to 365)
+      const denseArray = [];
+      const currentYear = new Date().getFullYear().toString();
+
+      // We need to know the actual sparse points for each year to interpolate between them
+      const yearPoints = {};
+      yearsArray.forEach(year => {
+        yearPoints[year] = [];
+        for (let [dayStr, data] of dayMap.entries()) {
+          const dayNum = parseInt(dayStr, 10);
+          if (data[year] !== undefined) {
+            yearPoints[year].push({ day: dayNum, val: data[year] });
+          }
+        }
+        // sort points chronologically by day
+        yearPoints[year].sort((a, b) => a.day - b.day);
+      });
+
+      for (let i = 0; i <= 366; i++) {
+        // User requested removing leading zeros from the axis scale (e.g. "014" -> "14")
+        const dayKey = String(i);
+        const dayObj = { label: dayKey };
+
+        yearsArray.forEach(year => {
+          const pts = yearPoints[year];
+          if (!pts || pts.length === 0) return;
+
+          let exact = null;
+          let prev = null;
+          let next = null;
+
+          // Find surrounding sparse data points
+          for (let j = 0; j < pts.length; j++) {
+            if (pts[j].day === i) {
+              exact = pts[j];
+              break;
+            } else if (pts[j].day < i) {
+              prev = pts[j];
+            } else if (pts[j].day > i && !next) {
+              next = pts[j];
+              break;
+            }
+          }
+
+          if (exact) {
+            dayObj[year] = exact.val;
+          } else if (prev && next) {
+            // Linearly interpolate exactly between known past and future points
+            const fraction = (i - prev.day) / (next.day - prev.day);
+            dayObj[year] = prev.val + (next.val - prev.val) * fraction;
+          } else if (prev && !next) {
+            // We have passed the final recorded point for this year.
+            if (year === currentYear) {
+              // Do not draw a flat line into the future for the current active year
+              dayObj[year] = null;
+            } else {
+              // For historical years, stretch the final balance until Day 365
+              dayObj[year] = prev.val;
+            }
+          } else if (!prev && next) {
+            // Before the very first point of the year, interpolate smoothly from Day 0 Baseline
+            const base = yearBaselines[year];
+            if (base !== undefined) {
+              const startVal = metric === "value" ? base : 0;
+              const fraction = i / next.day;
+              dayObj[year] = startVal + (next.val - startVal) * fraction;
+            }
+          }
+        });
+
+        denseArray.push(dayObj);
+      }
+
+      // 4. Timeframe slicing for Year Overlay (1M = 30 days, 3M = 90 days, 1Y = all)
+      let maxDays = 366;
+      if (timeframe === "1m") maxDays = 30;
+      if (timeframe === "3m") maxDays = 90;
+
+      return denseArray.slice(0, maxDays + 1);
     }
 
     // --- OVERALL / 100x / SINGLE MONTH ---
@@ -451,10 +515,11 @@ export default function Dadport() {
     }
 
     return mapped;
-  }, [sortedEntries, view, effectiveStart, metric, yearsArray]);
+  }, [sortedEntries, view, effectiveStart, metric, yearsArray, timeframe]);
 
   const displayedChartData = useMemo(() => {
     if (!chartData.length) return chartData;
+    if (view === "overlay") return chartData;
     if (timeframe === "all") return chartData;
 
     const option = TIMEFRAMES.find((t) => t.key === timeframe);
@@ -721,22 +786,24 @@ export default function Dadport() {
   // Theme Logic
   const isWinning = activeHeaderPnl >= 0;
 
-  const themeColors = isWinning
-    ? {
-      primary: "#10b981", // Emerald 500
-      secondary: "#3b82f6", // Blue 500
-      glow: "rgba(16, 185, 129, 0.4)",
-    }
-    : {
-      primary: "#ef4444", // Red 500
-      secondary: "#8b5cf6", // Violet 500
-      glow: "rgba(239, 68, 68, 0.4)",
-    };
+  const themeColors = useMemo(() => {
+    return isWinning
+      ? {
+        primary: "#10b981", // Emerald 500
+        secondary: "#3b82f6", // Blue 500
+        glow: "rgba(16, 185, 129, 0.4)",
+      }
+      : {
+        primary: "#ef4444", // Red 500
+        secondary: "#8b5cf6", // Violet 500
+        glow: "rgba(239, 68, 68, 0.4)",
+      };
+  }, [isWinning]);
 
-  const semanticColors = {
+  const semanticColors = useMemo(() => ({
     positive: "#10b981",
     negative: "#ef4444",
-  };
+  }), []);
 
   // Functions moved to ChartArea to prevent re-renders
 

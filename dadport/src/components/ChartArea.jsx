@@ -1,4 +1,4 @@
-import { useMemo, memo } from "react";
+import React, { useMemo, memo, useState, useRef, useCallback } from "react";
 import {
   ComposedChart,
   Line,
@@ -51,6 +51,15 @@ export default memo(function ChartArea({
   fmt,
   scaleType,
 }) {
+  const [isBrushing, setIsBrushing] = useState(false);
+  const brushTimeout = useRef(null);
+
+  const handleBrushChange = useCallback(() => {
+    setIsBrushing(true);
+    if (brushTimeout.current) clearTimeout(brushTimeout.current);
+    brushTimeout.current = setTimeout(() => setIsBrushing(false), 200);
+  }, []);
+
   // Process data based on metric: profit (difference from first), percent (% growth)
   const processedData = useMemo(() => {
     if (!chartDataWithBenchmarks?.length) return [];
@@ -222,8 +231,27 @@ export default memo(function ChartArea({
       return pointYear === view;
     });
 
-    return yearData;
+    const baseFiltered = view === "overlay" || view === "overall" || view === "100x" ? processedData : yearData;
+
+    if (!baseFiltered || baseFiltered.length <= 400) return baseFiltered;
+
+    const maxPoints = 400;
+    const step = (baseFiltered.length - 1) / (maxPoints - 1);
+    const decimated = [];
+
+    for (let i = 0; i < maxPoints; i++) {
+      const idx = Math.min(Math.round(i * step), baseFiltered.length - 1);
+      decimated.push(baseFiltered[idx]);
+    }
+
+    if (decimated[decimated.length - 1] !== baseFiltered[baseFiltered.length - 1]) {
+      decimated[decimated.length - 1] = baseFiltered[baseFiltered.length - 1];
+    }
+
+    return decimated;
   }, [processedData, view]);
+
+  const isChartAnimated = !isBrushing;
 
   const allowedTickIndices = useMemo(() => {
     const indices = new Set();
@@ -289,21 +317,59 @@ export default memo(function ChartArea({
           fontFamily: "'Inter', sans-serif",
         }}
       >
-        {payload.map((entry) => {
+        <div
+          onClick={() => setHiddenYears && setHiddenYears(new Set())}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            padding: "4px 8px",
+            borderRadius: 4,
+            cursor: "pointer",
+            background: hiddenYears.size > 0 ? "rgba(255,255,255,0.08)" : "transparent",
+            border: hiddenYears.size > 0 ? "1px solid rgba(255,255,255,0.2)" : "1px solid transparent",
+            color: hiddenYears.size > 0 ? "#fff" : "#888",
+            transition: "all 0.2s",
+            fontWeight: hiddenYears.size > 0 ? 600 : 400,
+          }}
+        >
+          All
+        </div>
+        {(payload || []).map((entry) => {
           const isHidden = hiddenYears.has(entry.value);
-          const isHighlighted = highlightedYear === entry.value;
           return (
             <div
               key={entry.value}
               onClick={() => {
-                const newHidden = new Set(hiddenYears);
-                if (isHidden) newHidden.delete(entry.value);
-                else newHidden.add(entry.value);
-                // Call parent setter
+                let newHidden = new Set(hiddenYears);
+                if (hiddenYears.size === 0) {
+                  // Solo mode: User clicked a year when all were visible, hide everything EXCEPT clicked year
+                  payload.forEach(p => {
+                    if (p.value !== entry.value) newHidden.add(p.value);
+                  });
+                } else {
+                  // Toggle state for the specific year clicked
+                  if (isHidden) {
+                    newHidden.delete(entry.value);
+                  } else {
+                    newHidden.add(entry.value);
+                  }
+                }
                 setHiddenYears && setHiddenYears(newHidden);
               }}
-              onMouseEnter={() => setHighlightedYear && setHighlightedYear(entry.value)}
-              onMouseLeave={() => setHighlightedYear && setHighlightedYear(null)}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
+                e.currentTarget.style.border = `1px solid ${entry.color}`;
+                document.querySelectorAll('.overlay-line').forEach(el => el.classList.add('dimmed-line'));
+                document.querySelectorAll(`.line-${entry.value}`).forEach(el => el.classList.add('highlighted-line'));
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'transparent';
+                e.currentTarget.style.border = '1px solid transparent';
+                document.querySelectorAll('.overlay-line').forEach(el => {
+                  el.classList.remove('dimmed-line');
+                  el.classList.remove('highlighted-line');
+                });
+              }}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -312,13 +378,9 @@ export default memo(function ChartArea({
                 opacity: isHidden ? 0.3 : 1,
                 padding: "4px 8px",
                 borderRadius: 4,
-                background: isHighlighted
-                  ? "rgba(255,255,255,0.08)"
-                  : "transparent",
+                background: "transparent",
                 transition: "all 0.2s",
-                border: isHighlighted
-                  ? `1px solid ${entry.color}`
-                  : "1px solid transparent",
+                border: "1px solid transparent",
               }}
             >
               <div
@@ -327,13 +389,12 @@ export default memo(function ChartArea({
                   height: 8,
                   borderRadius: "50%",
                   background: entry.color,
-                  boxShadow: isHighlighted ? `0 0 8px ${entry.color}` : "none",
                 }}
               />
               <span
                 style={{
-                  color: isHighlighted ? "#fff" : "#888",
-                  fontWeight: isHighlighted ? 600 : 400,
+                  color: "#fff",
+                  fontWeight: 400,
                   transition: "color 0.2s",
                 }}
               >
@@ -760,7 +821,7 @@ export default memo(function ChartArea({
 
       {/* Timeframe chips (1M,3M,1Y,All) */}
       <div className="timeframe-chips" role="group" aria-label="Select timeframe" style={{ marginBottom: 8 }}>
-        {TIMEFRAMES.map((option) => (
+        {TIMEFRAMES.filter((option) => view !== "overlay" || option.key !== "all").map((option) => (
           <button
             key={option.key}
             className={`timeframe-chip ${timeframe === option.key ? "active" : ""}`}
@@ -778,6 +839,20 @@ export default memo(function ChartArea({
       </div>
 
       {/* CHART CONTAINER */}
+      <style>
+        {`
+          .overlay-line path.recharts-line-curve {
+            transition: stroke-opacity 0.2s, stroke-width 0.2s;
+          }
+          .dimmed-line path.recharts-line-curve {
+            stroke-opacity: 0.1 !important;
+          }
+          .highlighted-line path.recharts-line-curve {
+            stroke-opacity: 1 !important;
+            stroke-width: 3px !important;
+          }
+        `}
+      </style>
       <div
         className="glass-panel chart-container animate-in"
       >
@@ -871,8 +946,9 @@ export default memo(function ChartArea({
                 interval={
                   !showProjection && timeframe !== "all" && ["overall", "100x"].includes(view)
                     ? "preserveStartEnd"
-                    : view === "overlay" ? 2 : 0
+                    : view === "overlay" ? "preserveStartEnd" : 0
                 }
+                minTickGap={20}
               />
               <YAxis
                 scale={scaleType === "log" ? "log" : "auto"}
@@ -929,32 +1005,28 @@ export default memo(function ChartArea({
                   {yearsArray.map((year, i) => {
                     if (!yearsWithData.has(year)) return null;
                     const isHidden = hiddenYears.has(year);
-                    const isHighlighted = highlightedYear === year;
-                    const opacity = highlightedYear
-                      ? isHighlighted
-                        ? 1
-                        : 0.1
-                      : isHidden
-                        ? 0
-                        : 0.8;
 
                     return (
                       <Line
                         key={year}
+                        className={`overlay-line line-${year}`}
                         type="monotone"
                         dataKey={year}
                         stroke={OVERLAY_COLORS[i % OVERLAY_COLORS.length]}
-                        strokeWidth={isHighlighted ? 3 : 1.5}
-                        strokeOpacity={opacity}
+                        strokeWidth={1.5}
+                        strokeOpacity={0.8}
+                        hide={isHidden}
                         dot={false}
-                        activeDot={{ r: 6, strokeWidth: 0 }}
+                        activeDot={isHidden ? false : { r: 6, strokeWidth: 0 }}
                         connectNulls
                         animationDuration={1000}
-                        filter="url(#glow)"
                       />
                     );
                   })}
-                  <Legend content={<CustomLegend />} />
+                  <Legend
+                    hiddenYears={hiddenYears}
+                    content={CustomLegend}
+                  />
                 </>
               ) : (
                 <>
@@ -965,6 +1037,7 @@ export default memo(function ChartArea({
                       stroke="none"
                       fill="#fcd34d"
                       fillOpacity={0.15}
+                      isAnimationActive={isChartAnimated}
                       animationDuration={1500}
                     />
                   )}
@@ -977,6 +1050,7 @@ export default memo(function ChartArea({
                       strokeDasharray="4 4"
                       dot={false}
                       activeDot={false}
+                      isAnimationActive={isChartAnimated}
                       animationDuration={1500}
                     />
                   )}
@@ -986,6 +1060,7 @@ export default memo(function ChartArea({
                     stroke={showDrawdown ? "url(#splitColorStroke)" : areaColor}
                     strokeWidth={3}
                     fill={showDrawdown ? "url(#splitColorFill)" : "url(#gArea)"}
+                    isAnimationActive={isChartAnimated}
                     animationDuration={1500}
                     filter="url(#glow)"
                     dot={(props) => {
@@ -1021,6 +1096,7 @@ export default memo(function ChartArea({
                     strokeDasharray="4 4"
                     dot={false}
                     activeDot={false}
+                    isAnimationActive={isChartAnimated}
                     animationDuration={1500}
                   />
                   <Line
@@ -1032,6 +1108,7 @@ export default memo(function ChartArea({
                     strokeDasharray="2 4"
                     dot={false}
                     activeDot={false}
+                    isAnimationActive={isChartAnimated}
                     animationDuration={1500}
                   />
                   {(showSp500 || showNasdaq) && (
@@ -1045,6 +1122,7 @@ export default memo(function ChartArea({
                           strokeDasharray="5 4"
                           dot={false}
                           connectNulls
+                          isAnimationActive={isChartAnimated}
                           animationDuration={1200}
                         />
                       )}
@@ -1057,6 +1135,7 @@ export default memo(function ChartArea({
                           strokeDasharray="2 4"
                           dot={false}
                           connectNulls
+                          isAnimationActive={isChartAnimated}
                           animationDuration={1200}
                         />
                       )}
@@ -1072,6 +1151,7 @@ export default memo(function ChartArea({
                 stroke={themeColors.primary}
                 travellerWidth={8}
                 fill="transparent"
+                onChange={handleBrushChange}
                 tickFormatter={(val) => {
                   if (!val) return "";
                   const parts = val.split(", ");
