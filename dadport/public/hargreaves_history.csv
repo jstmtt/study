@@ -1,0 +1,227 @@
+Date,Type,Details,Amount
+2018-11-07,Deposit,Deposit,350.0
+2018-11-21,Deposit,Deposit,87.5
+2018-12-07,Deposit,Deposit,350.0
+2018-12-21,Deposit,Deposit,87.5
+2019-01-07,Deposit,Deposit,480.0
+2019-01-21,Deposit,Deposit,87.5
+2019-01-31,Snapshot,Snapshot,311863.0
+2019-01-31,Asset_Name,CFP SDL UK Buffettology (Acc),10496.0
+2019-01-31,Asset_Name,Downing Strat Micro-Cap Inv Trust plc,11306.0
+2019-01-31,Asset_Name,HSBC Holdings plc Ordinary USD0.50,10394.0
+2019-01-31,Asset_Name,Shopify Inc NPV,30224.0
+2019-01-31,Asset_Name,MongoDB Inc USD0.001,11297.0
+2019-02-07,Deposit,Deposit,480.0
+2019-02-21,Deposit,Deposit,87.5
+2019-03-01,Deposit,Deposit,3000.0
+2019-03-07,Deposit,Deposit,480.0
+2019-03-21,Deposit,Deposit,120.0
+2019-03-28,Deposit,Deposit,3000.0
+2019-04-08,Deposit,Deposit,480.0
+2019-04-23,Deposit,Deposit,870.0
+2019-04-25,Deposit,Deposit,2000.0
+2019-04-25,Deposit,Deposit,57024.95
+2019-04-30,Asset_Name,CFP SDL UK Buffettology (Acc),11764.0
+2019-04-30,Asset_Name,MongoDB Inc USD0.001,17407.0
+2019-04-30,Asset_Name,Mercadolibre Inc Common Stock USD0.001,11141.0
+2019-04-30,Asset_Name,Shopify Inc NPV,39974.0
+2019-04-30,Snapshot,Snapshot,430625.0
+2019-04-30,Asset_Name,BP plc Ordinary USD0.25,17889.0
+2019-05-08,Deposit,Deposit,480.0
+2019-05-21,Deposit,Deposit,870.0
+2019-06-07,Deposit,Deposit,480.0
+2019-06-21,Deposit,Deposit,620.0
+2019-06-24,Deposit,Deposit,2000.0
+2019-07-08,Deposit,Deposit,1000.0
+2019-07-22,Deposit,Deposit,120.0
+2019-07-31,Asset_Name,CFP SDL UK Buffettology (Acc),14602.0
+2019-07-31,Asset_Name,Alteryx Inc USD0.0001 CL A,16223.0
+2019-07-31,Asset_Name,Mercadolibre Inc Common Stock USD0.001,15225.0
+2019-07-31,Asset_Name,Shopify Inc NPV,37124.0
+2019-07-31,Snapshot,Snapshot,474118.0
+2019-07-31,Asset_Name,BP plc Ordinary USD0.25,17464.0
+2019-08-21,Deposit,Deposit,620.0
+2019-09-09,Deposit,Deposit,725.0
+2019-09-09,Deposit,Deposit,10000.0
+2019-09-23,Deposit,Deposit,250.0
+2019-10-07,Deposit,Deposit,725.0
+2019-10-31,Asset_Name,Shopify Inc NPV,34652.0
+2019-10-31,Asset_Name,BP plc Ordinary USD0.25,15660.0
+2019-10-31,Asset_Name,Alteryx Inc USD0.0001 CLA,12657.0
+2019-10-31,Asset_Name,MongoDB Inc USD0.001,12641.0
+2019-10-31,Asset_Name,Mercadolibre Inc Common Stock USD0.001,12113.0
+2019-10-31,Snapshot,Snapshot,430337.0
+2019-11-07,Deposit,Transfer From Bank Account,725.0
+2019-11-21,Deposit,SIPP Contribution Claim,2681.25
+2019-12-09,Deposit,Transfer From Bank Account,725.0
+2019-12-23,Deposit,SIPP Contribution Claim,181.25
+2020-01-07,Deposit,Transfer From Bank Account,725.0
+2020-01-21,Deposit,SIPP Contribution Claim,181.25
+2020-01-31,Snapshot,Total Value,495989.0
+2020-01-31,Asset_Name,Shopify Inc NPV,50511.0
+2020-01-31,Asset_Name,Alteryx Inc USD0.0001 CLA,18938.0
+2020-01-31,Asset_Name,MongoDB Inc USD0.001,15931.0
+2020-01-31,Asset_Name,Mercadolibre Inc Common Stock USD0.001,15088.0
+2020-01-31,Asset_Name,BP plc Ordinary USD0.25,14613.0
+2020-02-07,Deposit,Transfer From Bank Account,725.0
+2020-02-21,Deposit,SIPP Contribution Claim,181.25
+2020-02-28,Deposit,Opening Subscription (ISA),500.0
+2020-02-28,Deposit,Sipp Contribution,1000.0
+2020-03-10,Deposit,Transfer From Bank Account,250.0
+2020-03-23,Deposit,SIPP Contribution Claim,181.25
+2020-03-24,Deposit,TopUp Subscription (ISA),5000.0
+2020-04-07,Deposit,Transfer From Bank Account,250.0
+2020-04-21,Deposit,SIPP Contribution Claim,431.25
+2020-04-30,Snapshot,Total Value,514907.0
+2020-04-30,Asset_Name,Shopify Inc NPV,42107.0
+2020-04-30,Asset_Name,Docusign In USD0.0001,21419.0
+2020-04-30,Asset_Name,Amazon.com Inc Common Stock USD0.01,13729.0
+2020-04-30,Asset_Name,Microsoft Corporation Common Stock USD,11223.0
+2020-04-30,Asset_Name,Wisdom Tree Physical Gold (GBP),10924.0
+2020-05-07,Deposit,Transfer From Bank Account,250.0
+2020-05-21,Deposit,SIPP Contribution Claim,62.5
+2020-06-08,Deposit,Transfer From Bank Account,250.0
+2020-06-22,Deposit,SIPP Contribution Claim,62.5
+2020-07-07,Deposit,Transfer From Bank Account,250.0
+2020-07-21,Deposit,SIPP Contribution Claim,62.5
+2020-07-31,Snapshot,Total Value,706847.0
+2020-07-31,Asset_Name,Shopify Inc NPV,65535.0
+2020-07-31,Asset_Name,Docusign In USD0.0001,42622.0
+2020-07-31,Asset_Name,Twilio Inc USD0.001 A,21136.0
+2020-07-31,Asset_Name,Fastly Inc USD0.00002,19628.0
+2020-07-31,Asset_Name,Amazon.com Inc Common Stock USD0.01,16879.0
+2020-08-07,Deposit,Transfer From Bank Account,250.0
+2020-08-21,Deposit,SIPP Contribution Claim,62.5
+2020-09-07,Deposit,Transfer From Bank Account,250.0
+2020-09-21,Deposit,SIPP Contribution Claim,62.5
+2020-10-07,Deposit,Transfer From Bank Account,250.0
+2020-10-21,Deposit,SIPP Contribution Claim,62.5
+2020-10-31,Asset_Name,NVIDIA Corp USD0.001,18612.0
+2020-10-31,Asset_Name,SEA Ltd ADR,19026.0
+2020-10-31,Asset_Name,Twilio Inc USD0.001 A,21576.0
+2020-10-31,Snapshot,Total Value,732458.0
+2020-10-31,Asset_Name,Shopify Inc NPV,60121.0
+2020-10-31,Asset_Name,Docusign In USD0.0001,42068.0
+2020-11-15,Deposit,Deposit,15000.0
+2021-01-07,Deposit,Deposit,200.0
+2021-01-31,Asset_Name,Fastly Inc USD0.00002,22376.0
+2021-01-31,Snapshot,Snapshot,937719.0
+2021-01-31,Asset_Name,Shopify Inc NPV,67168.0
+2021-01-31,Asset_Name,Docusign In USD0.0001,44603.0
+2021-01-31,Asset_Name,SEA Ltd ADR,24602.0
+2021-01-31,Asset_Name,Appian Corp USD0.0001 A,23330.0
+2021-02-08,Deposit,Deposit,300.0
+2021-02-16,Deposit,Deposit,4700.0
+2021-03-31,Deposit,Deposit,10350.0
+2021-04-07,Deposit,Deposit,300.0
+2021-04-30,Snapshot,Snapshot,950682.0
+2021-04-30,Asset_Name,Shopify Inc NPV,71742.0
+2021-04-30,Asset_Name,Docusign In USD0.0001,43297.0
+2021-04-30,Asset_Name,SEA Ltd ADR,30278.0
+2021-04-30,Asset_Name,Twilio Inc USD0.001 A,26576.0
+2021-04-30,Asset_Name,Mercadolibre Inc Common Stock,22678.0
+2021-05-07,Deposit,Deposit,1000.0
+2021-06-07,Deposit,Deposit,1000.0
+2021-07-07,Deposit,Deposit,1000.0
+2021-07-31,Asset_Name,Twilio Inc USD0.001 A,26869.0
+2021-07-31,Asset_Name,NVIDIA Corp USD0.001,26920.0
+2021-07-31,Asset_Name,SEA Ltd ADR,32968.0
+2021-07-31,Asset_Name,Shopify Inc NPV,90592.0
+2021-07-31,Snapshot,Snapshot,1021309.0
+2021-07-31,Asset_Name,Docusign In USD0.0001,56373.0
+2021-08-09,Deposit,Deposit,1000.0
+2021-10-31,Snapshot,Snapshot,1053053.0
+2021-10-31,Asset_Name,Shopify Inc NPV,92021.0
+2021-10-31,Asset_Name,Docusign In USD0.0001,53407.0
+2021-10-31,Asset_Name,SEA Ltd ADR,41606.0
+2021-10-31,Asset_Name,NVIDIA Corp USD0.001,38234.0
+2021-10-31,Asset_Name,Hubspot Inc Ord USD0.001,27758.0
+2022-01-31,Asset_Name,Guardant Health Inc USD0.00001,6330.0
+2022-01-31,Asset_Name,Intuit Inc Common Stock USD0.01,8688.0
+2022-01-31,Asset_Name,Live Nation Ent Inc Common Stock USD0.01,6203.0
+2022-01-31,Asset_Name,Zscaler Inc USD0.001,21842.0
+2022-01-31,Snapshot,Total Portfolio Value,164767.0
+2022-01-31,Asset_Name,Adyen Ord,13450.0
+2022-04-30,Snapshot,Total Portfolio Value,87859.0
+2022-04-30,Asset_Name,Zscaler Inc USD0.001,18420.0
+2022-04-30,Asset_Name,Adyen Ord,12276.0
+2022-04-30,Asset_Name,Intuit Inc Common Stock USD0.01,7003.0
+2022-04-30,Asset_Name,Live Nation Ent Inc Common Stock USD0.01,6348.0
+2022-04-30,Asset_Name,Guardant Health Inc USD0.00001,5989.0
+2022-07-31,Snapshot,Total Portfolio Value,83383.0
+2022-07-31,Asset_Name,Zscaler Inc USD0.001,14525.0
+2022-07-31,Asset_Name,Adyen Ord,13144.0
+2022-07-31,Asset_Name,Intuit Inc Common Stock USD0.01,7874.0
+2022-07-31,Asset_Name,Live Nation Ent Inc Common Stock USD0.01,5870.0
+2022-07-31,Asset_Name,Staar Surgical Co Common Stock USD0.01,5504.0
+2022-08-12,Deposit,Deposit,100.0
+2022-08-12,Deposit,SIPP Contribution,100.0
+2022-10-31,Asset_Name,Zscaler Inc USD0.001,15260.0
+2022-10-31,Asset_Name,Adyen Ord,11223.0
+2022-10-31,Asset_Name,Intuit Inc Common Stock USD0.01,7796.0
+2022-10-31,Asset_Name,Live Nation Ent Inc Common Stock USD0.01,5255.0
+2022-10-31,Asset_Name,Guardant Health Inc USD0.00001,5246.0
+2022-10-31,Snapshot,Total Portfolio Value,79934.0
+2023-01-31,Snapshot,Snapshot,73704.0
+2023-01-31,Asset_Name,Zscaler Inc,11498.0
+2023-01-31,Asset_Name,Adyen Ord,10939.0
+2023-01-31,Asset_Name,Intuit Inc,7209.0
+2023-01-31,Asset_Name,Live Nation Ent Inc,4968.0
+2023-01-31,Asset_Name,Staar Surgical Co,4757.0
+2023-04-30,Asset_Name,Staar Surgical Co,4654.0
+2023-04-30,Asset_Name,Live Nation Ent Inc,4098.0
+2023-04-30,Asset_Name,Intuit Inc,7418.0
+2023-04-30,Snapshot,Snapshot,68135.0
+2023-04-30,Asset_Name,Adyen Ord,11480.0
+2023-04-30,Asset_Name,Zscaler Inc,8172.0
+2023-07-31,Snapshot,Snapshot,80858.0
+2023-07-31,Asset_Name,Zscaler Inc,14210.0
+2023-07-31,Asset_Name,Adyen Ord,13024.0
+2023-07-31,Asset_Name,Intuit Inc,8351.0
+2023-07-31,Asset_Name,Live Nation Ent Inc,5182.0
+2023-07-31,Asset_Name,ServiceNow Inc,4984.0
+2023-10-31,Asset_Name,Adyen Ord,4969.0
+2023-10-31,Asset_Name,ServiceNow Inc,5275.0
+2023-10-31,Asset_Name,Live Nation Ent Inc,5012.0
+2023-10-31,Asset_Name,Zscaler Inc,14904.0
+2023-10-31,Snapshot,Snapshot,71052.0
+2023-10-31,Asset_Name,Intuit Inc,11012.0
+2024-01-31,Asset_Name,Winter 2024,89693.0
+2024-01-31,Asset_Name,Zscaler Inc USD0.001,21091.0
+2024-01-31,Asset_Name,Intuit Inc Common Stock USD0.01,13383.0
+2024-01-31,Asset_Name,Adyen Ord,8990.0
+2024-01-31,Asset_Name,ServiceNow Inc USD0.001,6607.0
+2024-01-31,Asset_Name,Palo Alto Networks Inc USD0.0001,5581.0
+2024-04-30,Asset_Name,Adyen Ord,9654.0
+2024-04-30,Asset_Name,Spring 2024,86780.0
+2024-04-30,Asset_Name,Live Nation Ent Inc Common Stock USD0.01,5396.0
+2024-04-30,Asset_Name,ServiceNow Inc USD0.001,6090.0
+2024-07-31,Asset_Name,Guinness Global Innovators (Inc),19433.0
+2024-07-31,Asset_Name,Invesco Markets EQQQ NASDAQ 100 UCITS ETF,50496.0
+2024-07-31,Asset_Name,Summer 2024,87249.0
+2024-10-31,Asset_Name,Autumn 2024,88279.0
+2024-10-31,Asset_Name,Invesco Markets EQQQ NASDAQ 100,51950.0
+2024-10-31,Asset_Name,Invesco Technology S&P US Select Sector,30448.0
+2024-10-31,Asset_Name,Coinbase Global Inc USD0.00001 A,5158.0
+2025-04-30,Asset_Name,Cerillion plc Ordinary 0.5p,4830.0
+2025-04-30,Asset_Name,Invesco Markets EQQQ NASDAQ 100,6730.0
+2025-04-30,Asset_Name,Scottish Mortgage IT plc Ordinary Shares 5p,7853.0
+2025-04-30,Asset_Name,Invesco Markets Physical Gold ETC GBP,27461.0
+2025-04-30,Asset_Name,Cash,50551.0
+2025-04-30,Asset_Name,Spring 2025,97425.0
+2025-07-31,Asset_Name,Income Account Balance,24.0
+2025-07-31,Asset_Name,Summer 2025,100189.0
+2025-07-31,Asset_Name,Invesco Markets EQQQ NASDAQ 100 UCITS ETF,8223.0
+2025-07-31,Asset_Name,Scottish Mortgage IT plc Ordinary Shares 5p,9576.0
+2025-07-31,Asset_Name,Cerillion plc Ordinary 0.5p,4545.0
+2025-07-31,Asset_Name,Capital Account Balance,77819.0
+2025-10-31,Asset_Name,Cash,82515.0
+2025-10-31,Asset_Name,Invesco Markets EQQQ NASDAQ 100,9154.0
+2025-10-31,Asset_Name,Autumn 2025,101868.0
+2025-10-31,Asset_Name,Scottish Mortgage IT plc Ordinary Shares 5p,10200.0
+2026-01-31,Asset_Name,Winter 2026,35860.0
+2026-01-31,Asset_Name,abrdn Global Smaller Companies (Acc),4060.0
+2026-01-31,Asset_Name,Arista Networks Inc USD0.001,8282.0
+2026-01-31,Asset_Name,Axon Enterprise Inc USD0.00001,6710.0
+2026-01-31,Asset_Name,Mercadolibre Inc Common Stock USD0.001,6275.0
+2026-01-31,Asset_Name,Shopify Inc NPV,3834.0

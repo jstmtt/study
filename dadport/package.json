@@ -10,8 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide-react": "^0.574.0",
+    "papaparse": "^5.5.3",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-is": "^19.2.4",
+    "recharts": "^3.7.0",
+    "yahoo-finance2": "^3.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
