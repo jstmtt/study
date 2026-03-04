@@ -1,0 +1,120 @@
+:root {
+  /* Color Palette - 60/30/10 Theme (Blue Tech) */
+  --bg-color: #0b1120;
+  /* 60: Deep Dark Navy Space */
+  --bg-panel: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(15, 23, 42, 0.8));
+  --bg-panel-hover: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(15, 23, 42, 0.9));
+
+  /* Inner Panels - Bright blue tech glass */
+  --bg-inner-panel: rgba(59, 130, 246, 0.08);
+  --bg-inner-panel-hover: rgba(59, 130, 246, 0.14);
+
+  --text-main: #ffffff;
+  /* 30: Pure White Text/Icons */
+  --text-muted: rgba(255, 255, 255, 0.5);
+
+  --accent-primary: #3b82f6;
+  /* 10: Vibrant Blue Accent */
+  --accent-secondary: #60a5fa;
+  /* Secondary lighter blue */
+  --accent-tertiary: #06b6d4;
+  --accent-success: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #dc2626;
+
+  /* Borders and Effects */
+  --border-color: rgba(59, 130, 246, 0.25);
+  --border-light: rgba(59, 130, 246, 0.35);
+  /* For top/left inner bevels */
+  --border-radius: 24px;
+  /* Much rounder panels for iOS feel */
+  --glass-blur: blur(24px);
+  /* Heavy blur */
+
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+
+  /* Font Families */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  background-image: none;
+  /* Removed the messy vibrant orbs to focus tightly on the clean 60% navy base */
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+p {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 148, 158, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 148, 158, 0.5);
+}
+
+/* Hide Number Input Arrows Globally */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  /* Firefox */
+  appearance: textfield;
+}
