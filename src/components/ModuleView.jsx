@@ -339,15 +339,23 @@ const ModuleView = () => {
     return (
         <div className="app-container">
             {/* Nav */}
-            <div className="flex-row" style={{ cursor: 'pointer', color: 'var(--text-muted)' }} onClick={() => navigate('/')}>
-                <ArrowLeft size={20} /> Back to Dashboard
+            <div className="flex-row" style={{ cursor: 'pointer', color: 'var(--text-muted)', marginBottom: '1rem' }} onClick={() => navigate('/')}>
+                <ArrowLeft size={20} /> <span className="text-sm">Back to Dashboard</span>
             </div>
 
-            <header className="glass-panel" style={{ borderTop: `4px solid ${module.theme || 'var(--border-color)'}` }}>
-                <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.5rem', backgroundImage: `linear-gradient(135deg, ${module.theme || 'white'}, #fff)` }}>
+            <header className="glass-panel" style={{
+                borderTop: `4px solid ${module.theme || 'var(--border-color)'}`,
+                padding: '1.25rem'
+            }}>
+                <h1 className="text-gradient" style={{
+                    fontSize: '2rem',
+                    marginBottom: '0.5rem',
+                    backgroundImage: `linear-gradient(135deg, ${module.theme || 'white'}, #fff)`,
+                    lineHeight: 1.2
+                }}>
                     {module.name}
                 </h1>
-                <p className="text-xl">Focus Area and Topic Details</p>
+                <p className="text-lg text-muted">Focus Area and Topic Details</p>
             </header>
 
             <div className="grid-cols-2">
@@ -470,26 +478,26 @@ const ModuleView = () => {
                                     }
 
                                     return (
-                                        <div key={idx} className="flex-between inner-panel" style={{ padding: '0.75rem' }}>
-                                            <div style={{ flex: 1, paddingRight: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                        <div key={idx} className="flex-between inner-panel topic-row-mobile" style={{ padding: '0.75rem', gap: '1rem' }}>
+                                            <div style={{ flex: 1, paddingRight: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
                                                 <div
                                                     style={{
-                                                        width: '16px', height: '16px', borderRadius: '50%',
+                                                        width: '18px', height: '18px', borderRadius: '50%',
                                                         background: confColor, border: `2px solid ${confBorder}`,
-                                                        padding: 0, minWidth: '16px'
+                                                        padding: 0, minWidth: '18px', flexShrink: 0
                                                     }}
                                                     title="Mastery Indicator (Click topic to edit)"
                                                 />
                                                 <strong
-                                                    className="interactive hover-text-primary text-lg"
-                                                    style={{ cursor: 'pointer', transition: 'color 0.2s', flex: 1 }}
+                                                    className="interactive hover-text-primary text-lg truncate"
+                                                    style={{ cursor: 'pointer', transition: 'color 0.2s', flex: 1, fontSize: '1.1rem' }}
                                                     onClick={() => navigate(`/module/${module.id}/topic/${t.id}`)}
                                                 >
                                                     {t.name}
                                                 </strong>
                                             </div>
-                                            <div className="flex-row" style={{ gap: '1rem' }}>
-                                                <div className="flex-row text-xs text-muted" style={{ gap: '0.5rem' }}>
+                                            <div className="flex-row" style={{ gap: '1rem', flexShrink: 0 }}>
+                                                <div className="flex-row text-xs text-muted" style={{ gap: '0.5rem', alignItems: 'center' }}>
                                                     Weight:
                                                     <input
                                                         type="number"
@@ -502,10 +510,12 @@ const ModuleView = () => {
                                                             padding: '0.25rem',
                                                             opacity: isAdmin ? 1 : 0.5,
                                                             border: isAdmin ? '1px solid var(--border-color)' : 'none',
-                                                            background: isAdmin ? 'var(--bg-panel)' : 'transparent'
+                                                            background: isAdmin ? 'var(--bg-panel)' : 'transparent',
+                                                            color: 'white'
                                                         }}
                                                     />
                                                     %</div>
+                                                <ChevronRight size={20} color="var(--text-muted)" />
                                             </div>
                                         </div>
                                     );

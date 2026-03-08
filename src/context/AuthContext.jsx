@@ -98,10 +98,26 @@ export const AuthProvider = ({ children }) => {
         if (error) throw error;
     };
 
+    const updateProfile = async (updates) => {
+        try {
+            const { error } = await supabase
+                .from('profiles')
+                .update(updates)
+                .eq('id', user.id);
+
+            if (error) throw error;
+            setProfile(prev => ({ ...prev, ...updates }));
+        } catch (error) {
+            console.error("Error updating profile:", error.message);
+            throw error;
+        }
+    };
+
     const value = {
         signUp,
         signIn,
         signOut,
+        updateProfile,
         user,
         profile,
         isAdmin: (profile?.username || user?.user_metadata?.username || user?.email?.split('@')[0])?.toLowerCase() === 'matt',

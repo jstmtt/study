@@ -166,12 +166,12 @@ const StudyGoalChart = ({ logs, dailyGoalMins = 120, animate = true }) => {
             </Bar>
 
             <ReferenceLine
-              y={120}
+              y={dailyGoalMins}
               stroke="#f43f5e"
               strokeDasharray="5 5"
               strokeWidth={2}
               label={{
-                value: "120m Goal",
+                value: `${dailyGoalMins}m Goal`,
                 position: "right",
                 fill: "#f43f5e",
                 fontSize: 10,

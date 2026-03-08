@@ -118,3 +118,37 @@ input[type="number"] {
   /* Firefox */
   appearance: textfield;
 }
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  .dashboard-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+  }
+
+  .live-indicator {
+    align-self: flex-start;
+  }
+
+  /* Optimize topic items for mobile stacking */
+  .topic-row-mobile {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  .topic-row-mobile .flex-row {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem !important;
+  }
+}

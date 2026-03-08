@@ -21,20 +21,74 @@ export const StoreProvider = ({ children }) => {
 
     // Global Timer State
     const [timerRunning, setTimerRunning] = useState(false);
-    const [timerSeconds, setTimerSeconds] = useState(0);
+    const [timerPaused, setTimerPaused] = useState(false);
+    const [timerSeconds, setTimerSeconds] = useState(0); // For UI display
 
-    // Global Timer Clock
+    // Internal state for exact drift-free calculation
+    const [timerStartTime, setTimerStartTime] = useState(null);
+    const [timerAccumulated, setTimerAccumulated] = useState(0);
+
+    // Global Timer Clock (Drift-Free Implementation)
     useEffect(() => {
         let interval;
-        if (timerRunning) {
+        if (timerRunning && !timerPaused && timerStartTime) {
+            // Update UI every second based on exact timestamp difference
             interval = setInterval(() => {
-                setTimerSeconds(prev => prev + 1);
-            }, 1000);
-        } else if (!timerRunning && timerSeconds !== 0) {
+                const now = Date.now();
+                const diffSeconds = Math.floor((now - timerStartTime) / 1000);
+                setTimerSeconds(timerAccumulated + diffSeconds);
+            }, 500); // 500ms for faster UI refresh, math strictly relies on Date.now()
+        } else if (!timerRunning && timerSeconds !== 0 && !timerPaused) {
             clearInterval(interval);
         }
         return () => clearInterval(interval);
-    }, [timerRunning, timerSeconds]);
+    }, [timerRunning, timerPaused, timerStartTime, timerAccumulated, timerSeconds]);
+
+    // Timer Control Actions
+    const startTimer = () => {
+        setTimerStartTime(Date.now());
+        setTimerRunning(true);
+        setTimerPaused(false);
+    };
+
+    const pauseTimer = () => {
+        if (!timerRunning || timerPaused) return;
+        setTimerPaused(true);
+        // Lock in the accumulated time exactly
+        const now = Date.now();
+        const diffSeconds = Math.floor((now - timerStartTime) / 1000);
+        setTimerAccumulated(prev => prev + diffSeconds);
+        setTimerSeconds(timerAccumulated + diffSeconds); // Update UI exactly
+        setTimerStartTime(null);
+    };
+
+    const resumeTimer = () => {
+        if (!timerRunning || !timerPaused) return;
+        setTimerStartTime(Date.now());
+        setTimerPaused(false);
+    };
+
+    const stopTimer = () => {
+        setTimerRunning(false);
+        setTimerPaused(false);
+        setTimerSeconds(0);
+        setTimerStartTime(null);
+        setTimerAccumulated(0);
+    };
+
+    // Browser Tab Title Sync
+    useEffect(() => {
+        if (timerRunning) {
+            const status = timerPaused ? '[Paused] ' : '';
+            const hrs = Math.floor(timerSeconds / 3600);
+            const mins = Math.floor((timerSeconds % 3600) / 60);
+            const secs = timerSeconds % 60;
+            const timeStr = `${hrs > 0 ? hrs + ':' : ''}${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            document.title = `${status}${timeStr} - StudySync`;
+        } else {
+            document.title = "StudySync";
+        }
+    }, [timerRunning, timerPaused, timerSeconds]);
 
     const fetchData = async () => {
         setLoading(true);
@@ -154,7 +208,7 @@ export const StoreProvider = ({ children }) => {
 
     const value = {
         modules, events, studySessions, confidence, confidenceHistory, grades, loading, error, refetch: fetchData,
-        timerRunning, setTimerRunning, timerSeconds, setTimerSeconds
+        timerRunning, timerPaused, timerSeconds, setTimerSeconds, startTimer, pauseTimer, resumeTimer, stopTimer
     };
 
     return (

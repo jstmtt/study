@@ -21,6 +21,18 @@ const NavigationBar = () => {
     navigate('/');
   };
 
+  // Global Tab Close Protection
+  React.useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (timerRunning || timerSeconds > 0) {
+        e.preventDefault();
+        e.returnValue = ''; // Trigger native browser prompt
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [timerRunning, timerSeconds]);
+
   const formatTime = (totalSeconds) => {
     const h = Math.floor(totalSeconds / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
@@ -34,7 +46,9 @@ const NavigationBar = () => {
       <div
         className="flex-row interactive"
         style={{ cursor: 'pointer', gap: '0.75rem' }}
-        onClick={() => navigate('/')}
+        onClick={() => {
+          navigate('/');
+        }}
       >
         <div style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', padding: '0.5rem', borderRadius: '8px', display: 'flex' }}>
           <BookOpen color="white" size={24} />

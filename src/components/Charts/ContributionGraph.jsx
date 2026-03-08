@@ -125,7 +125,7 @@ const ContributionGraph = ({ logs = [] }) => {
       .contribution-cell:not(.level-empty):not(.level-future):hover {
         transform: scale(1.3);
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
       z-index: 10;
       position: relative;
         }
